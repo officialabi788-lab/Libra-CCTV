@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import { useAuth } from '../App'
 import { useEffect, useState } from 'react'
-import { Shield, LayoutDashboard, CalendarClock, Camera, Users, ScrollText, LogOut, Radio } from 'lucide-react'
+import { Shield, ScanLine, LayoutDashboard, CalendarClock, Camera, Users, ScrollText, LogOut, Radio } from 'lucide-react'
 
 export default function Layout({ children, title }: { children: React.ReactNode; title?: string }) {
   const { profile, signOut, demoMode } = useAuth()
@@ -12,7 +12,8 @@ export default function Layout({ children, title }: { children: React.ReactNode;
   const date = now.toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase()
 
   const nav = [
-    { to: '/', icon: LayoutDashboard, label: 'Dashboard' },
+    { to: '/', icon: ScanLine, label: 'Vision Engine' },
+    { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
     { to: '/events', icon: CalendarClock, label: 'Events' },
     { to: '/cameras', icon: Camera, label: 'Cameras' },
     { to: '/users', icon: Users, label: 'Users', adminOnly: true },

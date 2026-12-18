@@ -2,6 +2,7 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import { useEffect, useState, createContext, useContext } from 'react'
 import { supabase, isSupabaseConfigured } from './lib/supabase'
 import type { Profile } from './types'
+import VisionPage from './pages/VisionPage'
 import DashboardPage from './pages/DashboardPage'
 import LoginPage from './pages/LoginPage'
 import EventsPage from './pages/EventsPage'
@@ -78,7 +79,9 @@ export default function App() {
     <AuthContext.Provider value={{ profile, loading, signOut, demoMode }}>
       <Routes>
         <Route path="/login" element={profile ? <Navigate to="/" /> : <LoginPage />} />
-        <Route path="/" element={profile ? <DashboardPage /> : <Navigate to="/login" />} />
+        <Route path="/" element={profile ? <VisionPage /> : <Navigate to="/login" />} />
+        <Route path="/vision" element={profile ? <VisionPage /> : <Navigate to="/login" />} />
+        <Route path="/dashboard" element={profile ? <DashboardPage /> : <Navigate to="/login" />} />
         <Route path="/events" element={profile ? <EventsPage /> : <Navigate to="/login" />} />
         <Route path="/cameras" element={profile ? <CamerasPage /> : <Navigate to="/login" />} />
         <Route path="/users" element={profile ? <UsersPage /> : <Navigate to="/login" />} />

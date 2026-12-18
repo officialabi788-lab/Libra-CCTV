@@ -63,7 +63,8 @@ class MotionDetector {
 
         // update reference with a slow blend to adapt to lighting
         for (i in sample.indices) {
-            prev[i] = ((prev[i].toInt() and 0xFF) * 7 + (sample[i].toInt() and 0xFF)) / 8).toByte()
+            val blended = ((prev[i].toInt() and 0xFF) * 7 + (sample[i].toInt() and 0xFF)) / 8
+            prev[i] = blended.toByte()
         }
         previous = prev
 

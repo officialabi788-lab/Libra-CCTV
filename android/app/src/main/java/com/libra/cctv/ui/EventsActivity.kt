@@ -58,9 +58,9 @@ class EventsActivity : AppCompatActivity() {
             list.forEach { e ->
                 sb.append("${e.id},${Date(e.createdAt)},${e.cameraName},${e.event_type_placeholder()},${e.confidence ?: ""},${e.objectCount},${e.motionDetected},\"${e.metadataJson.replace("\"", "\"\"")}\"\n")
             }
-            val f = File(filesDir, "export_events_${System.currentTimeMillis()}.csv")
+            val f = File(this@EventsActivity.filesDir, "export_events_${System.currentTimeMillis()}.csv")
             f.writeText(sb.toString())
-            val uri = FileProvider.getUriForFile(this, "${packageName}.fileprovider", f)
+            val uri = FileProvider.getUriForFile(this@EventsActivity, "${packageName}.fileprovider", f)
             startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, "text/csv").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
         }
     }

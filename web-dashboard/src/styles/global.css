@@ -376,7 +376,7 @@ a { color: var(--accent); text-decoration: none; }
   filter: saturate(0.2) brightness(0.75) contrast(1.1) sepia(0.15) hue-rotate(170deg);
 }
 .camera-feed .feed-overlay {
-  position: absolute; inset: 0; pointer-events: none;
+  position: absolute; inset: 0; pointer-events: none; z-index: 3;
 }
 .feed-scanlines {
   position: absolute; inset: 0;

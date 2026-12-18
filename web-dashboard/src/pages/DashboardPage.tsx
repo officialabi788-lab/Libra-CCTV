@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Layout from '../components/Layout'
 import { getCameras, getEvents, getAlerts, getCameraHealth } from '../lib/api'
 import { isSupabaseConfigured, supabase } from '../lib/supabase'
@@ -20,6 +20,8 @@ export default function DashboardPage() {
   const [selectedCamId, setSelectedCamId] = useState<string | null>(null)
   const [health, setHealth] = useState<CameraHealth | null>(null)
   const [now, setNow] = useState(new Date())
+  const [localCameraUrl, setLocalCameraUrl] = useState<string | null>(null)
+  const videoRef = useRef<HTMLVideoElement | null>(null)
 
   useEffect(() => { const t = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(t) }, [])
 
@@ -49,6 +51,28 @@ export default function DashboardPage() {
       .subscribe()
     return () => { supabase.removeChannel(channel) }
   }, [])
+
+  const startLocalCamera = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false })
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream
+        await videoRef.current.play()
+        setLocalCameraUrl('local');
+      }
+    } catch (err) {
+      alert('Camera access denied or unavailable: ' + (err as Error).message)
+    }
+  }
+
+  const stopLocalCamera = () => {
+    const stream = videoRef.current?.srcObject as MediaStream | null
+    stream?.getTracks().forEach(t => t.stop())
+    if (videoRef.current) videoRef.current.srcObject = null
+    setLocalCameraUrl(null)
+  }
+
+  useEffect(() => () => { const s = videoRef.current?.srcObject as MediaStream | null; s?.getTracks().forEach(t => t.stop()) }, [])
 
   const selectedCam = cameras.find(c => c.id === selectedCamId) || cameras[0]
   const camEvents = useMemo(() => events.filter(e => !selectedCam || e.camera_id === selectedCam.id), [events, selectedCam])
@@ -96,11 +120,17 @@ export default function DashboardPage() {
             <div className="panel-header">
               <div className="panel-title"><span className="dot red"></span>Live Camera — {selectedCam?.name || 'NO CAMERA'}</div>
               <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                <span className="status-badge live"><span className="live-dot"></span>LIVE</span>
+                {localCameraUrl
+                  ? <button className="btn-ghost" onClick={stopLocalCamera} style={{ padding: '5px 10px' }}>STOP LOCAL FEED</button>
+                  : <button className="btn-ghost" onClick={startLocalCamera} style={{ padding: '5px 10px' }}>START LOCAL FEED</button>}
+                <span className="status-badge live"><span className="live-dot"></span>{localCameraUrl ? 'LIVE' : 'DEMO'}</span>
               </div>
             </div>
             <div className="camera-feed">
-              {/* Simulated feed background - represents live camera view */}
+              {localCameraUrl && (
+                <video ref={el => { videoRef.current = el }} playsInline muted autoPlay style={{ position: 'absolute', inset: 0, zIndex: 1 }} />
+              )}
+              {/* Simulated feed background - shown only when no live source is active */}
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, #1a2a1a 0%, #0f1a14 30%, #141a16 60%, #0a1210 100%)' }}>
                 <svg width="100%" height="100%" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice" style={{ position: 'absolute', inset: 0, opacity: 0.55 }}>
                   <defs>
@@ -157,17 +187,17 @@ export default function DashboardPage() {
 
               {/* Detection overlays */}
               {motionActive && (
-                <div className="det-box person" style={{ left: '46%', top: '38%', width: '10%', height: '38%' }}>
+                <div className="det-box person" style={{ left: '46%', top: '38%', width: '10%', height: '38%', zIndex: 4 }}>
                   <span className="det-label">PERSON 0.91</span>
                 </div>
               )}
               {latest?.event_type === 'vehicle' && (
-                <div className="det-box vehicle" style={{ left: '58%', top: '52%', width: '22%', height: '22%' }}>
+                <div className="det-box vehicle" style={{ left: '58%', top: '52%', width: '22%', height: '22%', zIndex: 4 }}>
                   <span className="det-label">VEHICLE 0.87</span>
                 </div>
               )}
               {latest?.event_type === 'intrusion' && (
-                <div className="det-box intrusion" style={{ left: '35%', top: '30%', width: '30%', height: '50%' }}>
+                <div className="det-box intrusion" style={{ left: '35%', top: '30%', width: '30%', height: '50%', zIndex: 4 }}>
                   <span className="det-label">INTRUSION ZONE</span>
                 </div>
               )}

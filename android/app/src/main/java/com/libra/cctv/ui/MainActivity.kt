@@ -139,14 +139,24 @@ class MainActivity : AppCompatActivity() {
         binding.btnSettings.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
         binding.btnFullscreen.setOnClickListener { toggleFullscreen() }
 
-        // Zoom via pinch / double-tap focus
+        // Pinch zoom + tap-to-focus
+        val scaleDetector = android.view.ScaleGestureDetector(this,
+            object : android.view.ScaleGestureDetector.SimpleOnScaleGestureListener() {
+                override fun onScale(detector: android.view.ScaleGestureDetector): Boolean {
+                    val cam = camera ?: return true
+                    val current = cam.cameraInfo.zoomState.value?.zoomRatio ?: 1f
+                    val next = (current * detector.scaleFactor).coerceIn(1f, maxZoom())
+                    cam.cameraControl.setZoomRatio(next)
+                    return true
+                }
+            })
         binding.previewView.setOnTouchListener { v, event ->
-            when (event.actionMasked) {
-                android.view.MotionEvent.ACTION_UP -> { focusAt(v, event.x, event.y); true }
-                else -> false
+            scaleDetector.onTouchEvent(event)
+            if (event.actionMasked == android.view.MotionEvent.ACTION_UP && !scaleDetector.isInProgress) {
+                focusAt(v, event.x, event.y)
             }
+            true
         }
-        binding.previewView.setOnZoomListener { zoom -> camera?.cameraControl?.setZoomRatio(zoom.coerceIn(1f, maxZoom())) }
     }
 
     private fun maxZoom(): Float = try {
@@ -154,12 +164,14 @@ class MainActivity : AppCompatActivity() {
     } catch (_: Exception) { 1f }
 
     private fun focusAt(view: View, x: Float, y: Float) {
-        val factory = binding.previewView.meteringRegions ?: return
+        val cam = camera ?: return
         try {
-            val point = android.graphics.PointF(x / view.width, y / view.height)
-            val metering = factory.getMeteringRegions(android.graphics.RectF(0f, 0f, 1f, 1f), 0, point)
-            camera?.cameraControl?.startFocusAndMetering(metering)
-            toast("Focus adjusted")
+            val point = binding.previewView.getMeteringPointFactory().createPoint(x, y)
+            val action = FocusMeteringAction.Builder(
+                point,
+                FocusMeteringAction.FLAG_AF or FocusMeteringAction.FLAG_AE
+            ).build()
+            cam.cameraControl.startFocusAndMetering(action)
         } catch (_: Exception) {}
     }
 

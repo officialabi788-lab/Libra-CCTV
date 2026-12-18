@@ -17,8 +17,18 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        val supabaseUrl = (project.findProperty("LIBRA_SUPABASE_URL") as String?) ?: "https://YOUR_PROJECT_REF.supabase.co"
-        val supabaseKey = (project.findProperty("LIBRA_SUPABASE_ANON_KEY") as String?) ?: "YOUR_SUPABASE_ANON_KEY"
+        // Prefer local.properties, then Gradle properties/env, then placeholders.
+        val localProps = java.util.Properties().apply {
+            val f = rootProject.file("local.properties")
+            if (f.exists()) f.inputStream().use { load(it) }
+        }
+        fun prop(name: String): String? =
+            localProps.getProperty(name)
+                ?: (project.findProperty(name) as String?)
+                ?: System.getenv(name)
+
+        val supabaseUrl = prop("LIBRA_SUPABASE_URL") ?: "https://YOUR_PROJECT_REF.supabase.co"
+        val supabaseKey = prop("LIBRA_SUPABASE_ANON_KEY") ?: "YOUR_SUPABASE_ANON_KEY"
         buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"$supabaseKey\"")
     }

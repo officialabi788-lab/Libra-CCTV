@@ -13,6 +13,7 @@ import com.libra.cctv.LibraApp
 import com.libra.cctv.data.EventEntity
 import com.libra.cctv.databinding.ActivityEventsBinding
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.io.File
 import java.text.SimpleDateFormat
@@ -52,12 +53,7 @@ class EventsActivity : AppCompatActivity() {
 
     private fun exportCsv() {
         lifecycleScope.launch {
-            val list = (application as LibraApp).database.eventDao().observeAll().let { flow ->
-                // collect first emission
-                var result: List<EventEntity> = emptyList()
-                flow.collect { result = it; throw kotlinx.coroutines.flow.FlowCollectorCancellationException() }
-                result
-            }
+            val list = (application as LibraApp).database.eventDao().observeAll().first()
             val sb = StringBuilder("id,time,camera,type,confidence,objects,motion,metadata\n")
             list.forEach { e ->
                 sb.append("${e.id},${Date(e.createdAt)},${e.cameraName},${e.event_type_placeholder()},${e.confidence ?: ""},${e.objectCount},${e.motionDetected},\"${e.metadataJson.replace("\"", "\"\"")}\"\n")

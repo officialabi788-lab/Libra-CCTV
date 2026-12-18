@@ -13,11 +13,15 @@ Environment: Acode Android-hosted Linux container (aarch64), Node 22.23.5, npm 1
 | Database migrations | WRITTEN | `supabase/migrations/0001-0004` — schema, RLS, storage, seed notes |
 | Alert Edge Functions | WRITTEN | `supabase/functions/notify-telegram`, `notify-email` |
 | Android source | WRITTEN | Kotlin CameraX + ML Kit + Motion + Rules + Room + WorkManager + foreground service |
+| Android debug APK | PASS | GitHub Actions run `50282787906` — `assembleDebug` successful; APK 54.9 MB with valid DEX/manifest |
+| Dashboard GitHub Pages deploy | PASS | https://officialabi788-lab.github.io/Libra-CCTV/ returns HTTP 200 |
+| Security static check | PASS | `scripts/verify.sh` — no service-role key / hardcoded tokens in client code |
+| Web camera feed | IMPLEMENTED | `getUserMedia` button in live panel (device browser permission required to test) |
 
 ## Environment limitations (exact blockers)
 | Requirement | Blocker | Required external action |
 |-------------|---------|--------------------------|
-| Build APK **on this device** | No Android SDK / `android.jar` / SDK build-tools present in Acode container; `ANDROID_HOME` unset | Run the included GitHub Actions workflow (`build-android.yml`) on GitHub-hosted Ubuntu, or open `android/` in Android Studio with SDK 34 |
+| Build APK **on this device** | No Android SDK / `android.jar` / SDK build-tools present in Acode container; `ANDROID_HOME` unset | Resolved by building via GitHub Actions (completed successfully); APK downloaded to device Downloads |
 | Live Supabase backend | `supabase projects list` returned `Invalid access token`; no linked project | Link a real Supabase project (`supabase link --project-ref ...`) and `supabase db push` |
 | Real push notifications | No `google-services.json` / Firebase project | Create Firebase project and add config file (gitignored) |
 | Telegram/email delivery | No authorized bot token / email API key | Set Supabase secrets as documented |

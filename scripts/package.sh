@@ -6,7 +6,7 @@ OUT="${1:-/sdcard/Download/LIBRA-CCTV.zip}"
 TMP="/data/data/com.foxdebug.acodefree/cache/libra-zip"
 rm -rf "$TMP" && mkdir -p "$TMP/LIBRA-CCTV"
 cd "$ROOT"
-for item in android web-dashboard supabase docs scripts .github README.md .gitignore; do
+for item in android web-dashboard supabase docs scripts releases .github README.md .gitignore; do
   case "$item" in
     web-dashboard) mkdir -p "$TMP/LIBRA-CCTV/web-dashboard"; (cd web-dashboard && tar cf - --exclude=node_modules --exclude=tsconfig.tsbuildinfo .) | (cd "$TMP/LIBRA-CCTV/web-dashboard" && tar xf -) ;;
     *) cp -a "$item" "$TMP/LIBRA-CCTV/" ;;

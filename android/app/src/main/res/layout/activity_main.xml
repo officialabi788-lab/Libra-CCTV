@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#070B12">
+
+    <!-- Top bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="12dp"
+        android:background="#0F1828">
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="LIBRA CCTV"
+                android:textColor="#EEF6FF"
+                android:textSize="18sp"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.1" />
+            <TextView
+                android:id="@+id/tvCameraName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="LIBRA-CAM-01"
+                android:textColor="#7F93AD"
+                android:textSize="10sp"
+                android:letterSpacing="0.1" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/tvClock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="00:00:00"
+            android:textColor="#DBE7F7"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            android:layout_marginEnd="10dp" />
+        <TextView
+            android:id="@+id/tvLiveBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="● LIVE"
+            android:textColor="#FF8A93"
+            android:textSize="10sp"
+            android:fontFamily="monospace"
+            android:padding="6dp"
+            android:background="#1AFF5F6D" />
+    </LinearLayout>
+
+    <!-- Camera preview area -->
+    <FrameLayout
+        android:id="@+id/previewContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#05080F">
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/previewView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:implementationMode="compat"
+            app:scaleType="fillCenter" />
+
+        <com.libra.cctv.ui.OverlayView
+            android:id="@+id/overlayView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Top overlay info -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="10dp"
+            android:gravity="center_vertical">
+            <TextView
+                android:id="@+id/tvRecIndicator"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="● REC"
+                android:textColor="#FF5F6D"
+                android:textSize="11sp"
+                android:fontFamily="monospace"
+                android:visibility="gone" />
+            <Space android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
+            <TextView
+                android:id="@+id/tvFps"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="-- FPS"
+                android:textColor="#9FB3CC"
+                android:textSize="10sp"
+                android:fontFamily="monospace" />
+        </LinearLayout>
+
+        <!-- Bottom overlay status -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:orientation="vertical"
+            android:padding="10dp"
+            android:background="#66000000">
+            <TextView
+                android:id="@+id/tvDetectionStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MONITORING"
+                android:textColor="#3DDC97"
+                android:textSize="12sp"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.08" />
+            <TextView
+                android:id="@+id/tvDetectionDetail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="No motion detected"
+                android:textColor="#B7C8DD"
+                android:textSize="10sp"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Status cards -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:background="#0A101A">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:padding="8dp" android:layout_margin="4dp" android:background="#0F1726">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="OBJECTS" android:textColor="#5C6F87" android:textSize="9sp" android:fontFamily="monospace" android:letterSpacing="0.1"/>
+            <TextView android:id="@+id/tvObjectCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#2DD4FF" android:textSize="22sp" android:fontFamily="sans-serif-medium"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:padding="8dp" android:layout_margin="4dp" android:background="#0F1726">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MOTION" android:textColor="#5C6F87" android:textSize="9sp" android:fontFamily="monospace" android:letterSpacing="0.1"/>
+            <TextView android:id="@+id/tvMotionStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CLEAR" android:textColor="#3DDC97" android:textSize="18sp" android:fontFamily="sans-serif-medium"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:padding="8dp" android:layout_margin="4dp" android:background="#0F1726">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="EVENTS" android:textColor="#5C6F87" android:textSize="9sp" android:fontFamily="monospace" android:letterSpacing="0.1"/>
+            <TextView android:id="@+id/tvEventCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#F5C451" android:textSize="22sp" android:fontFamily="sans-serif-medium"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Controls -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:background="#0C1422">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="8dp"
+            android:gravity="center_vertical">
+
+            <Button android:id="@+id/btnSwitchCamera" android:layout_width="wrap_content" android:layout_height="40dp" android:text="SWITCH" android:textSize="10sp" android:layout_margin="4dp" android:backgroundTint="#16243D" android:textColor="#DBE7F7" />
+            <Button android:id="@+id/btnFlash" android:layout_width="wrap_content" android:layout_height="40dp" android:text="FLASH" android:textSize="10sp" android:layout_margin="4dp" android:backgroundTint="#16243D" android:textColor="#DBE7F7" />
+            <Button android:id="@+id/btnRecord" android:layout_width="wrap_content" android:layout_height="40dp" android:text="REC" android:textSize="10sp" android:layout_margin="4dp" android:backgroundTint="#5A1E28" android:textColor="#FFCDD2" />
+            <Button android:id="@+id/btnSnapshot" android:layout_width="wrap_content" android:layout_height="40dp" android:text="SNAP" android:textSize="10sp" android:layout_margin="4dp" android:backgroundTint="#16243D" android:textColor="#DBE7F7" />
+            <Button android:id="@+id/btnEvents" android:layout_width="wrap_content" android:layout_height="40dp" android:text="EVENTS" android:textSize="10sp" android:layout_margin="4dp" android:backgroundTint="#16243D" android:textColor="#DBE7F7" />
+            <Button android:id="@+id/btnSettings" android:layout_width="wrap_content" android:layout_height="40dp" android:text="SETTINGS" android:textSize="10sp" android:layout_margin="4dp" android:backgroundTint="#16243D" android:textColor="#DBE7F7" />
+            <Button android:id="@+id/btnFullscreen" android:layout_width="wrap_content" android:layout_height="40dp" android:text="FULL" android:textSize="10sp" android:layout_margin="4dp" android:backgroundTint="#16243D" android:textColor="#DBE7F7" />
+        </LinearLayout>
+    </HorizontalScrollView>
+</LinearLayout>

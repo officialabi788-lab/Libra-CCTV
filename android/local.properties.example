@@ -1,0 +1,4 @@
+# Copy to local.properties and set your values
+sdk.dir=/path/to/Android/sdk
+LIBRA_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+LIBRA_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY

@@ -1,0 +1,30 @@
+# Android
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+google-services.json
+
+# Node
+node_modules/
+dist/
+.env
+.env.local
+.env.production
+*.log
+
+# OS
+Thumbs.db
+
+# Supabase local
+.supabase/

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="#070B12" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CAMERA IDENTITY" android:textColor="#7F93AD" android:textSize="10sp" android:fontFamily="monospace" android:letterSpacing="0.12" />
+        <EditText android:id="@+id/etName" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="6dp" android:background="#0F1726" android:padding="12dp" android:textColor="#DBE7F7" android:hint="Camera name" />
+        <EditText android:id="@+id/etLocation" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="8dp" android:background="#0F1726" android:padding="12dp" android:textColor="#DBE7F7" android:hint="Location" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DETECTION SENSITIVITY" android:textColor="#7F93AD" android:textSize="10sp" android:fontFamily="monospace" android:letterSpacing="0.12" android:layout_marginTop="20dp" />
+        <TextView android:id="@+id/tvSensitivity" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#2DD4FF" android:textSize="20sp" android:fontFamily="sans-serif-medium" />
+        <SeekBar android:id="@+id/sbSensitivity" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" android:progress="70" />
+
+        <CheckBox android:id="@+id/cbMotion" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Motion detection" android:textColor="#DBE7F7" android:buttonTint="#2DD4FF" android:layout_marginTop="8dp" />
+        <CheckBox android:id="@+id/cbObject" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Object detection (on-device ML Kit)" android:textColor="#DBE7F7" android:buttonTint="#2DD4FF" />
+        <CheckBox android:id="@+id/cbRecording" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Event recording" android:textColor="#DBE7F7" android:buttonTint="#2DD4FF" />
+        <CheckBox android:id="@+id/cbIntrusion" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Intrusion zone alerts (center 60% of frame)" android:textColor="#DBE7F7" android:buttonTint="#2DD4FF" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ALERT INTEGRATIONS" android:textColor="#7F93AD" android:textSize="10sp" android:fontFamily="monospace" android:letterSpacing="0.12" android:layout_marginTop="20dp" />
+        <CheckBox android:id="@+id/cbSound" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sound alerts" android:textColor="#DBE7F7" android:buttonTint="#2DD4FF" />
+        <CheckBox android:id="@+id/cbTelegram" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Telegram alerts (via backend Edge Function)" android:textColor="#DBE7F7" android:buttonTint="#2DD4FF" />
+        <EditText android:id="@+id/etBotToken" android:layout_width="match_parent" android:layout_height="44dp" android:background="#0F1726" android:padding="12dp" android:textColor="#DBE7F7" android:hint="Telegram bot token (stored encrypted on device)" android:inputType="textPassword" />
+        <EditText android:id="@+id/etChatId" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="6dp" android:background="#0F1726" android:padding="12dp" android:textColor="#DBE7F7" android:hint="Telegram chat ID" />
+        <CheckBox android:id="@+id/cbEmail" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Email alerts (via backend Edge Function)" android:textColor="#DBE7F7" android:buttonTint="#2DD4FF" />
+        <EditText android:id="@+id/etEmail" android:layout_width="match_parent" android:layout_height="44dp" android:background="#0F1726" android:padding="12dp" android:textColor="#DBE7F7" android:hint="Emergency contact email" android:inputType="textEmailAddress" />
+
+        <Button android:id="@+id/btnSave" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="24dp" android:text="SAVE &amp; SYNC" android:textColor="#EAF8FF" android:backgroundTint="#16607D" android:letterSpacing="0.08" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Secrets are stored in EncryptedSharedPreferences. Telegram/email delivery requires configured backend secrets." android:textColor="#5C6F87" android:textSize="11sp" />
+    </LinearLayout>
+</ScrollView>

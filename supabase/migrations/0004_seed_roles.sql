@@ -1,0 +1,7 @@
+-- Note: create users via Supabase Auth dashboard/API, then set roles here.
+-- Example operator promotion (run after user signup):
+-- update public.profiles set role = 'operator' where email = 'operator@yourdomain.com';
+-- update public.profiles set role = 'admin' where email = 'admin@yourdomain.com';
+--
+-- Master admin should be created through Supabase Auth with a strong password and MFA enabled.
+-- No hardcoded credentials are stored in source code.

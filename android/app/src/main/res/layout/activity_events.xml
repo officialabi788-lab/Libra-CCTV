@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#070B12">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:padding="12dp" android:background="#0F1828" android:gravity="center_vertical">
+        <Button android:id="@+id/btnBack" android:layout_width="wrap_content" android:layout_height="40dp" android:text="‹ BACK" android:textSize="10sp" android:backgroundTint="#16243D" android:textColor="#DBE7F7" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="DETECTION EVENTS" android:textColor="#DBE7F7" android:textSize="14sp" android:gravity="center" android:letterSpacing="0.1" />
+        <Button android:id="@+id/btnExport" android:layout_width="wrap_content" android:layout_height="40dp" android:text="EXPORT" android:textSize="10sp" android:backgroundTint="#16243D" android:textColor="#2DD4FF" />
+    </LinearLayout>
+    <TextView android:id="@+id/tvCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:gravity="center" android:textColor="#7F93AD" android:textSize="10sp" android:fontFamily="monospace" android:letterSpacing="0.1" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/recycler" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:padding="4dp" android:clipToPadding="false" />
+</LinearLayout>

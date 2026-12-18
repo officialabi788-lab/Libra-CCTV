@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">LIBRA CCTV</string>
+    <string name="login_title">LIBRA CCTV</string>
+    <string name="login_subtitle">Intelligent Surveillance System</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="sign_in">Sign In</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="live">LIVE</string>
+    <string name="recording">REC</string>
+    <string name="motion_detected">Motion Detected</string>
+    <string name="no_motion">No Motion</string>
+    <string name="person_detected">Person Detected</string>
+    <string name="object_detected">Object Detected</string>
+    <string name="camera_permission_required">Camera permission is required for surveillance.</string>
+    <string name="notification_channel_name">Surveillance Monitoring</string>
+    <string name="notification_channel_desc">Persistent notification while LIBRA CCTV is monitoring</string>
+    <string name="alert_channel_name">Security Alerts</string>
+    <string name="alert_channel_desc">Alerts for detections and intrusion events</string>
+</resources>

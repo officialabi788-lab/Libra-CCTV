@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="#070B12" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="EVENT DETAIL" android:textColor="#7F93AD" android:textSize="10sp" android:fontFamily="monospace" android:letterSpacing="0.15" />
+        <TextView android:id="@+id/tvType" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#2DD4FF" android:textSize="26sp" android:fontFamily="sans-serif-medium" android:layout_marginTop="6dp" />
+        <TextView android:id="@+id/tvTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#9FB3CC" android:textSize="12sp" android:fontFamily="monospace" android:layout_marginTop="4dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="#0F1726" android:padding="16dp" android:layout_marginTop="20dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CAMERA" android:textColor="#5C6F87" android:textSize="9sp" android:fontFamily="monospace" android:letterSpacing="0.12" />
+            <TextView android:id="@+id/tvCamera" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#DBE7F7" android:textSize="14sp" android:layout_marginBottom="12dp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CONFIDENCE" android:textColor="#5C6F87" android:textSize="9sp" android:fontFamily="monospace" android:letterSpacing="0.12" />
+            <TextView android:id="@+id/tvConfidence" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#3DDC97" android:textSize="14sp" android:layout_marginBottom="12dp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="OBJECTS" android:textColor="#5C6F87" android:textSize="9sp" android:fontFamily="monospace" android:letterSpacing="0.12" />
+            <TextView android:id="@+id/tvObjects" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#DBE7F7" android:textSize="14sp" android:layout_marginBottom="12dp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MOTION" android:textColor="#5C6F87" android:textSize="9sp" android:fontFamily="monospace" android:letterSpacing="0.12" />
+            <TextView android:id="@+id/tvMotion" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#F5C451" android:textSize="14sp" />
+        </LinearLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="METADATA" android:textColor="#5C6F87" android:textSize="9sp" android:fontFamily="monospace" android:letterSpacing="0.12" android:layout_marginTop="18dp" />
+        <TextView android:id="@+id/tvMetadata" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#9FB3CC" android:textSize="11sp" android:fontFamily="monospace" android:background="#0A101A" android:padding="12dp" android:layout_marginTop="6dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="20dp">
+            <Button android:id="@+id/btnSnapshot" android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1" android:text="VIEW PHOTO" android:textSize="10sp" android:layout_margin="3dp" android:backgroundTint="#16243D" android:textColor="#2DD4FF" />
+            <Button android:id="@+id/btnClip" android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1" android:text="PLAY CLIP" android:textSize="10sp" android:layout_margin="3dp" android:backgroundTint="#16243D" android:textColor="#2DD4FF" />
+            <Button android:id="@+id/btnDelete" android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1" android:text="DELETE" android:textSize="10sp" android:layout_margin="3dp" android:backgroundTint="#5A1E28" android:textColor="#FFCDD2" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

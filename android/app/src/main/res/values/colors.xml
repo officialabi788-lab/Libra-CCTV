@@ -1,0 +1,15 @@
+<resources>
+    <color name="bg">#070B12</color>
+    <color name="bg_panel">#0F1726</color>
+    <color name="bg_panel2">#121C2E</color>
+    <color name="navy">#16243D</color>
+    <color name="line">#1E2F4A</color>
+    <color name="text">#DBE7F7</color>
+    <color name="text_dim">#7F93AD</color>
+    <color name="accent">#2DD4FF</color>
+    <color name="ok">#3DDC97</color>
+    <color name="warn">#F5C451</color>
+    <color name="danger">#FF5F6D</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>
